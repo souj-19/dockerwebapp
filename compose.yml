@@ -1,14 +1,26 @@
 ---
 version: "3"
 services:
- devopsdb:
-   image: soujanya97/scm1:db
-   ports:
-     - "3306:3306"
-
- application:
-   image: soujanya97/scm2:app
-   ports:
-     - "2222:8080"
-   depends_on:
-     - "devopsdb"
+  devopsdb:
+    image: soujanya97/scm1:db
+    ports:
+      - "3306:3306"
+    deploy:
+      replicas: 1
+    networks:
+      - mynetwork
+ 
+  application:
+    image: soujanya97/scm2:app
+    ports:
+      - "2222:8080"
+    deploy:
+      replicas: 1
+    depends_on:
+      - devopsdb
+    networks:
+      - mynetwork
+ 
+networks:
+  mynetwork:
+    driver: overlay
