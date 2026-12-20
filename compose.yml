@@ -2,13 +2,13 @@
 version: "3"
 services:
  devopsdb:
-   image: shaikmustafa/harikanew:dbimage
+   image: soujanya97/scm1:db
    ports:
      - "3306:3306"
 
  application:
-   image: shaikmustafa/harikanew:appimage
+   image: soujanya97/scm2:app
    ports:
-     - "1111:8080"
+     - "2222:8080"
    depends_on:
      - "devopsdb"
