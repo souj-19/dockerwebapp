@@ -11,7 +11,7 @@ services:
       - mynetwork
  
   application:
-    image: soujanya97/scm2:app
+    image: soujanya97/scm1:app
     ports:
       - "2222:8080"
     deploy:
